@@ -189,14 +189,14 @@
         <span class="rotulo">Sobre a viagem</span>
         <h2 style="color:var(--azul); font-family: 'Geologica', sans-serif; font-weight: 700;">Bate e volta em Angra dos Reis</h2>
         <p>Angra dos Reis, no litoral sul do Rio de Janeiro, é o próximo destino da Rumo pelo Brasil. A viagem é no formato bate e volta: ida e volta no mesmo dia, com passeio de escuna.</p>
-        <p>Saída de Sorocaba na madrugada de sábado para domingo, e volta no domingo, no fim da tarde. Fale com a equipe Rumo pelo WhatsApp para reservar sua vaga.</p>
+        <p>Saída de Sorocaba na madrugada de sábado para domingo, com embarque também em São Paulo (Barra Funda), e volta no domingo, no fim da tarde. Fale com a equipe Rumo pelo WhatsApp para reservar sua vaga.</p>
       </div>
 
       <div class="bloco">
         <span class="rotulo">Como funciona</span>
         <h2 style="color:var(--azul); font-family: 'Geologica', sans-serif; font-weight: 700;">Roteiro, hora a hora</h2>
         <div class="lista-detalhes">
-          <div class="item"><strong>Domingo, 00h30 (meia-noite e trinta):</strong> Partiu Angra dos Reis! Saída de Sorocaba (SP) rumo ao litoral sul do Rio de Janeiro;</div>
+          <div class="item"><strong>Domingo, 00h30 (meia-noite e trinta):</strong> Partiu Angra dos Reis! Saída de Sorocaba (SP) rumo ao litoral sul do Rio de Janeiro. Embarque em Sorocaba e em São Paulo (Barra Funda);</div>
           <div class="item"><strong>Chegada às 6h:</strong> Chegamos em Angra dos Reis cedinho e vamos direto para um restaurante, com café da manhã em buffet. Tem banheiro para a galera se trocar, escovar os dentes e ficar mais à vontade;</div>
           <div class="item"><strong>Embarque:</strong> Depois do café, seguimos para o porto e embarcamos na escuna;</div>
           <div class="item"><strong>Passeio de escuna:</strong> Quatro praias para curtir: Praia do Dentista, Praia das Flechas, Ilhas Botinas e Lagoa Azul, com paradas para mergulho;</div>
@@ -212,12 +212,16 @@
     <div class="card-info">
       <div class="preco">R$ 319,90</div>
       <div class="preco-legenda">Valor por pessoa · à vista</div>
+      <div class="preco-parcela">ou 3x de R$ 106,63 sem juros<br>ou 12x de R$ 31,99 no cartão</div>
       <div class="lista-detalhes">
         <div class="item"><strong>Data:</strong> Domingo, 21/02/2027</div>
         <div class="item"><strong>Saída:</strong> Sorocaba, SP · 00h30</div>
+        <div class="item"><strong>Embarque:</strong> em Sorocaba e em São Paulo (Barra Funda)</div>
         <div class="item"><strong>Destino:</strong> Angra dos Reis, RJ</div>
         <div class="item"><strong>Formato:</strong> Bate e volta</div>
         <div class="item"><strong>Vagas:</strong> Limitadas</div>
+        <div class="item"><strong>Reserva:</strong> com um sinal</div>
+        <div class="item"><strong>Pagamento:</strong> facilitado direto com a agência (quitar até 10 dias antes) ou no cartão</div>
       </div>
       <a href="#reservar" class="btn btn-terracota">Quero reservar minha vaga</a>
       <div class="aviso">Fale com a equipe Rumo pelo WhatsApp para reservar sua vaga.</div>
@@ -303,6 +307,7 @@
         </li>
 
       </ul>
+      <p class="inclusos__nao"><strong>Não incluso:</strong> almoço, na Praia das Flechas, por conta de cada um.</p>
     </div>
   </div>
 </section>
@@ -357,6 +362,62 @@
   }
 </style>
 <!-- ============================================================================== -->
+
+<style>
+  /* ===== Como funciona + FAQ (recomendações do relatório Chic Viagens) ===== */
+  .como-funciona { padding: 20px 0 70px; }
+  .cf-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap:20px; }
+  .cf-passo { background:var(--creme-escuro); border-radius:22px; padding:26px 22px 24px; }
+  .cf-num { width:44px; height:44px; border-radius:50%; background:var(--terracota); color:var(--creme); font-family:'Geologica',sans-serif; font-weight:900; font-size:20px; display:flex; align-items:center; justify-content:center; margin-bottom:14px; box-shadow:0 4px 0 var(--terracota-escuro); }
+  .cf-passo h3 { font-family:'Geologica',sans-serif; font-weight:800; font-size:18px; line-height:1.15; color:var(--azul); margin-bottom:8px; }
+  .cf-passo p { font-size:15px; color:var(--texto-suave); margin:0; }
+  .faq-viagem { padding: 0 0 80px; }
+  .faq-lista { display:flex; flex-direction:column; gap:12px; max-width:820px; }
+  .faq-item { background:var(--creme-escuro); border-radius:16px; padding:0 22px; }
+  .faq-item summary { cursor:pointer; list-style:none; padding:18px 0; font-family:'Geologica',sans-serif; font-weight:700; font-size:16px; color:var(--azul); display:flex; justify-content:space-between; align-items:center; gap:16px; }
+  .faq-item summary::-webkit-details-marker { display:none; }
+  .faq-item summary::after { content:"+"; font-size:24px; line-height:1; color:var(--terracota); flex-shrink:0; }
+  .faq-item[open] summary::after { content:"\2212"; }
+  .faq-item p { font-size:15.5px; color:var(--texto-suave); margin:0; padding:0 0 18px; max-width:680px; }
+  .card-info .preco-legenda { margin-bottom:8px; }
+  .card-info .preco-parcela { font-family:'Geologica',sans-serif; font-weight:700; font-size:14px; color:var(--azul); margin:0 0 26px; }
+  .inclusos__nao { margin:1.1rem 0 0; padding-top:1rem; border-top:1px dashed rgba(8,61,119,0.25); font-size:0.95rem; color:#33322e; }
+  .inclusos__nao strong { color:var(--terracota); }
+</style>
+<section class="como-funciona" id="como-funciona">
+  <div class="wrap">
+    <div class="bloco" style="margin-bottom:28px;">
+      <span class="rotulo">Como funciona</span>
+      <h2 style="color:var(--azul); font-family:'Geologica', sans-serif; font-weight:700;">Reservar é simples</h2>
+    </div>
+    <div class="cf-grid">
+      <div class="cf-passo"><div class="cf-num">01</div><h3>Você escolhe o destino</h3><p>Grupos com data marcada, com embarque em Sorocaba e em São Paulo (Barra Funda). A gente te ajuda a decidir no WhatsApp, sem compromisso.</p></div>
+      <div class="cf-passo"><div class="cf-num">02</div><h3>Pagamento facilitado</h3><p>Reserve com um sinal e pague o restante direto com a agência, nas datas que a gente combinar, quitando até 10 dias antes da viagem. Ou no cartão: 3x sem juros, ou em até 12x.</p></div>
+      <div class="cf-passo"><div class="cf-num">03</div><h3>Tudo organizado</h3><p>Transporte, passeios e guia acompanhando o grupo. Você recebe as orientações completas antes do embarque, com tudo confirmado.</p></div>
+      <div class="cf-passo"><div class="cf-num">04</div><h3>Suporte durante toda a viagem</h3><p>Você viaja comigo do embarque até a volta e tem meu contato direto o tempo todo. Deu algum imprevisto, a gente resolve na hora.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq-viagem" id="duvidas">
+  <div class="wrap">
+    <div class="bloco" style="margin-bottom:28px;">
+      <span class="rotulo">Dúvidas</span>
+      <h2 style="color:var(--azul); font-family:'Geologica', sans-serif; font-weight:700;">Dúvidas sobre esta viagem</h2>
+    </div>
+    <div class="faq-lista">
+      <details class="faq-item"><summary>Posso ir sozinho(a)?</summary><p>Pode! Muita gente viaja sozinha com a Rumo e volta com novas amizades. O grupo é acompanhado o tempo todo, você não fica perdido(a) em nenhum momento.</p></details>
+      <details class="faq-item"><summary>Como funciona o pagamento? Preciso de cartão de crédito?</summary><p>Não precisa. Você reserva com um sinal e paga o restante no pagamento facilitado, direto com a agência, nas datas que a gente combinar, quitando até 10 dias antes da viagem. Se preferir cartão, dá para parcelar em 3x sem juros ou em até 12x.</p></details>
+      <details class="faq-item"><summary>E se eu não puder ir?</summary><p>Em até 7 dias após a reserva, o reembolso é total. Depois disso, o sinal é retido como taxa de cancelamento, mas você pode transferir sua vaga para outra pessoa ou para outra viagem da Rumo. Se a Rumo cancelar, o reembolso é total.</p></details>
+      <details class="faq-item"><summary>O que eu preciso levar?</summary><p>Documento com foto, roupa de banho, protetor solar, toalha e uma troca de roupa para a volta. Se você costuma enjoar em ônibus ou barco, vale levar seu remédio de enjoo.</p></details>
+      <details class="faq-item"><summary>Criança pode ir?</summary><p>Pode! Crianças de colo, até 5 anos, viajando no colo do responsável, não pagam. A partir dos 5 anos, a criança ocupa um assento individual, com valor integral.</p></details>
+      <details class="faq-item"><summary>Preciso saber nadar para o passeio de escuna?</summary><p>Não precisa. As paradas para banho são opcionais e a escuna tem coletes salva-vidas. Quem preferir fica a bordo curtindo o visual.</p></details>
+      <details class="faq-item"><summary>O almoço está incluso?</summary><p>O almoço não está incluso. Fazemos uma parada na Ilha das Flechas, em um restaurante beira-mar, e cada um paga o seu almoço no local, escolhendo o que quer comer.</p></details>
+      <details class="faq-item"><summary>Posso levar cooler ou bebida?</summary><p>Não pode. A escuna tem bar e restaurante a bordo, e o consumo é feito diretamente com eles.</p></details>
+    </div>
+  </div>
+</section>
+
 <!-- SEÇÃO DA GALERIA DE FOTOS -->
 <section class="galeria-roteiro">
   <div class="wrap">
@@ -430,7 +491,7 @@
       <!-- Foto 4 -->
       <div class="foto-frame duo-4">
         <div class="conteudo">
-          <img src="file_000000000928820ebd39d1d89286ebae.png" alt="Passeio em Angra dos Reis - foto 4" class="foto-bg">
+          <img src="file_00000000928820ebd39d1d89286ebae.png" alt="Passeio em Angra dos Reis - foto 4" class="foto-bg">
           <span class="rotulo-foto"></span>
         </div>
       </div>
@@ -461,7 +522,7 @@
     </a>
   </div>
 </section>
-<footer>Rumo pelo Brasil — CNPJ 59.824.892/0001-98 · Sorocaba, SP · © 2026 · <a href="politica-privacidade.html" style="color:inherit; text-decoration:underline;">Política de Privacidade</a></footer>
+<footer>Rumo pelo Brasil — CNPJ 59.824.892/0001-98 · WhatsApp <a href="https://wa.me/5515981255038" style="color:inherit; text-decoration:underline;">+55 15 98125-5038</a> · Sorocaba, SP · © 2026 · <a href="politica-privacidade.html" style="color:inherit; text-decoration:underline;">Política de Privacidade</a></footer>
 
 <script>
   function ajustarLogotipos() {

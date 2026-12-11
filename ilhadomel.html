@@ -187,14 +187,14 @@
         <span class="rotulo">Sobre a viagem</span>
         <h2 style="color:var(--azul); font-family: 'Geologica', sans-serif; font-weight: 700;">Domingão na Ilha do Mel</h2>
         <p>A Ilha do Mel fica no litoral do Paraná: sem carros, cercada de trilhas, praias e aquele clima de vila de pescadores.</p>
-        <p>O grupo sai na madrugada de Domingo de Sorocaba, chega na manhã já pronto pra aproveitar o dia inteiro na ilha, e volta no domingo à tarde — pensado pra quem trabalha em CLT e não quer perder a segunda-feira.</p>
+        <p>O grupo sai na madrugada de Domingo de Sorocaba (com embarque também em São Paulo, na Barra Funda), chega na manhã já pronto pra aproveitar o dia inteiro na ilha, e volta no domingo à tarde — pensado pra quem trabalha em CLT e não quer perder a segunda-feira.</p>
       </div>
 
 <div class="bloco">
         <span class="rotulo">Como funciona</span>
         <h2 style="color:var(--azul); font-family: 'Geologica', sans-serif; font-weight: 700;">Roteiro, hora a hora</h2>
         <div class="lista-detalhes">
-          <div class="item"><strong>Domingo, 00h30 (meia-noite e trinta):</strong> Partiu Ilha do Mel! Saída de Sorocaba (SP) rumo a Pontal do Sul. Embarque na Praça Frei Baraúna (Praça do fórum velho), no centro de Sorocaba;</div>
+          <div class="item"><strong>Domingo, 00h30 (meia-noite e trinta):</strong> Partiu Ilha do Mel! Saída de Sorocaba (SP) rumo a Pontal do Sul. Embarque na Praça Frei Baraúna (Praça do fórum velho), no centro de Sorocaba. Embarque também em São Paulo (Barra Funda);</div>
           <div class="item"><strong>04h00 - Pit stop!:</strong> Uma pausa para recarregar as energias: parada no Graal para lanchinho, banheiro e um respiro antes de seguir viagem;</div>
           <div class="item"><strong>Chegada às 7h50/8h:</strong> Desembarque no porto, encontro com nosso guia local e embarque direto na nossa escuna exclusiva - só a turminha da Rumo a bordo, com ingresso já incluso;</div>
           <div class="item"><strong>Durante o dia:</strong> Desembarcamos em Encantadas e batemos um papo rápido sobre a ilha. Sim, aqui é tudo unidade de conservação, um pedaço de natureza bem preservado. Dali é uma caminhada curtinha até a Gruta das Encantadas: hora de tirar fotos, gravar uns vídeos e aproveitar o clima.</div>
@@ -209,12 +209,16 @@
     <div class="card-info">
       <div class="preco">R$ 429,90</div>
       <div class="preco-legenda">Valor por pessoa · à vista</div>
+      <div class="preco-parcela">ou 3x de R$ 143,30 sem juros<br>ou 12x de R$ 42,99 no cartão</div>
       <div class="lista-detalhes">
         <div class="item"><strong>Data:</strong> Domingo, 14/03/2027</div>
         <div class="item"><strong>Saída:</strong> Sorocaba, SP · Praça Frei Baraúna, 00h30</div>
+        <div class="item"><strong>Embarque:</strong> em Sorocaba e em São Paulo (Barra Funda)</div>
         <div class="item"><strong>Destino:</strong> Ilha do Mel, PR</div>
         <div class="item"><strong>Formato:</strong> Bate e volta</div>
         <div class="item"><strong>Vagas:</strong> Limitadas</div>
+        <div class="item"><strong>Reserva:</strong> com um sinal</div>
+        <div class="item"><strong>Pagamento:</strong> facilitado direto com a agência (quitar até 10 dias antes) ou no cartão</div>
       </div>
       <a href="#reservar" class="btn btn-terracota">Quero reservar minha vaga</a>
 <div class="aviso">Fale com a equipe Rumo pelo WhatsApp para reservar sua vaga.</div>
@@ -295,6 +299,7 @@
         </li>
 
       </ul>
+      <p class="inclusos__nao"><strong>Não incluso:</strong> almoço, por conta de cada um, e a visita à Fortaleza de Nossa Senhora dos Prazeres (passeio opcional, à parte).</p>
     </div>
   </div>
 </section>
@@ -349,6 +354,62 @@
   }
 </style>
 <!-- ============================================================================== -->
+
+<style>
+  /* ===== Como funciona + FAQ (recomendações do relatório Chic Viagens) ===== */
+  .como-funciona { padding: 20px 0 70px; }
+  .cf-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap:20px; }
+  .cf-passo { background:var(--creme-escuro); border-radius:22px; padding:26px 22px 24px; }
+  .cf-num { width:44px; height:44px; border-radius:50%; background:var(--terracota); color:var(--creme); font-family:'Geologica',sans-serif; font-weight:900; font-size:20px; display:flex; align-items:center; justify-content:center; margin-bottom:14px; box-shadow:0 4px 0 var(--terracota-escuro); }
+  .cf-passo h3 { font-family:'Geologica',sans-serif; font-weight:800; font-size:18px; line-height:1.15; color:var(--azul); margin-bottom:8px; }
+  .cf-passo p { font-size:15px; color:var(--texto-suave); margin:0; }
+  .faq-viagem { padding: 0 0 80px; }
+  .faq-lista { display:flex; flex-direction:column; gap:12px; max-width:820px; }
+  .faq-item { background:var(--creme-escuro); border-radius:16px; padding:0 22px; }
+  .faq-item summary { cursor:pointer; list-style:none; padding:18px 0; font-family:'Geologica',sans-serif; font-weight:700; font-size:16px; color:var(--azul); display:flex; justify-content:space-between; align-items:center; gap:16px; }
+  .faq-item summary::-webkit-details-marker { display:none; }
+  .faq-item summary::after { content:"+"; font-size:24px; line-height:1; color:var(--terracota); flex-shrink:0; }
+  .faq-item[open] summary::after { content:"\2212"; }
+  .faq-item p { font-size:15.5px; color:var(--texto-suave); margin:0; padding:0 0 18px; max-width:680px; }
+  .card-info .preco-legenda { margin-bottom:8px; }
+  .card-info .preco-parcela { font-family:'Geologica',sans-serif; font-weight:700; font-size:14px; color:var(--azul); margin:0 0 26px; }
+  .inclusos__nao { margin:1.1rem 0 0; padding-top:1rem; border-top:1px dashed rgba(8,61,119,0.25); font-size:0.95rem; color:#33322e; }
+  .inclusos__nao strong { color:var(--terracota); }
+</style>
+<section class="como-funciona" id="como-funciona">
+  <div class="wrap">
+    <div class="bloco" style="margin-bottom:28px;">
+      <span class="rotulo">Como funciona</span>
+      <h2 style="color:var(--azul); font-family:'Geologica', sans-serif; font-weight:700;">Reservar é simples</h2>
+    </div>
+    <div class="cf-grid">
+      <div class="cf-passo"><div class="cf-num">01</div><h3>Você escolhe o destino</h3><p>Grupos com data marcada, com embarque em Sorocaba e em São Paulo (Barra Funda). A gente te ajuda a decidir no WhatsApp, sem compromisso.</p></div>
+      <div class="cf-passo"><div class="cf-num">02</div><h3>Pagamento facilitado</h3><p>Reserve com um sinal e pague o restante direto com a agência, nas datas que a gente combinar, quitando até 10 dias antes da viagem. Ou no cartão: 3x sem juros, ou em até 12x.</p></div>
+      <div class="cf-passo"><div class="cf-num">03</div><h3>Tudo organizado</h3><p>Transporte, passeios e guia acompanhando o grupo. Você recebe as orientações completas antes do embarque, com tudo confirmado.</p></div>
+      <div class="cf-passo"><div class="cf-num">04</div><h3>Suporte durante toda a viagem</h3><p>Você viaja comigo do embarque até a volta e tem meu contato direto o tempo todo. Deu algum imprevisto, a gente resolve na hora.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq-viagem" id="duvidas">
+  <div class="wrap">
+    <div class="bloco" style="margin-bottom:28px;">
+      <span class="rotulo">Dúvidas</span>
+      <h2 style="color:var(--azul); font-family:'Geologica', sans-serif; font-weight:700;">Dúvidas sobre esta viagem</h2>
+    </div>
+    <div class="faq-lista">
+      <details class="faq-item"><summary>Posso ir sozinho(a)?</summary><p>Pode! Muita gente viaja sozinha com a Rumo e volta com novas amizades. O grupo é acompanhado o tempo todo, você não fica perdido(a) em nenhum momento.</p></details>
+      <details class="faq-item"><summary>Como funciona o pagamento? Preciso de cartão de crédito?</summary><p>Não precisa. Você reserva com um sinal e paga o restante no pagamento facilitado, direto com a agência, nas datas que a gente combinar, quitando até 10 dias antes da viagem. Se preferir cartão, dá para parcelar em 3x sem juros ou em até 12x.</p></details>
+      <details class="faq-item"><summary>E se eu não puder ir?</summary><p>Em até 7 dias após a reserva, o reembolso é total. Depois disso, o sinal é retido como taxa de cancelamento, mas você pode transferir sua vaga para outra pessoa ou para outra viagem da Rumo. Se a Rumo cancelar, o reembolso é total.</p></details>
+      <details class="faq-item"><summary>O que eu preciso levar?</summary><p>Documento com foto, roupa de banho, protetor solar, toalha e uma troca de roupa para a volta. Se você costuma enjoar em ônibus ou barco, vale levar seu remédio de enjoo.</p></details>
+      <details class="faq-item"><summary>Criança pode ir?</summary><p>Pode! Crianças de colo, até 5 anos, viajando no colo do responsável, não pagam. A partir dos 5 anos, a criança ocupa um assento individual, com valor integral.</p></details>
+      <details class="faq-item"><summary>Preciso levar dinheiro em espécie?</summary><p>Pix e cartão funcionam muito bem na ilha. Levar um pouco de dinheiro em espécie é uma garantia a mais, mas não é obrigatório.</p></details>
+      <details class="faq-item"><summary>Tem estrutura na ilha, como banheiro e restaurante?</summary><p>Tem. Os pontos de apoio do roteiro têm banheiro, local para tomar banho e restaurante para você se alimentar com tranquilidade.</p></details>
+      <details class="faq-item"><summary>A caminhada na ilha é longa? Preciso de preparo físico?</summary><p>Não precisa de preparo específico. As trilhas são de nível básico e curtas, pensadas para todo mundo, e o grupo é acompanhado pelos guias da Rumo e pelo guia regional durante todo o roteiro.</p></details>
+    </div>
+  </div>
+</section>
+
 <!-- SEÇÃO DA GALERIA DE FOTOS -->
 <section class="galeria-roteiro">
   <div class="wrap">
@@ -481,7 +542,7 @@
     </a>
   </div>
 </section>
-<footer>Rumo pelo Brasil — CNPJ 59.824.892/0001-98 · Sorocaba, SP · © 2026 · <a href="politica-privacidade.html" style="color:inherit; text-decoration:underline;">Política de Privacidade</a></footer>
+<footer>Rumo pelo Brasil — CNPJ 59.824.892/0001-98 · WhatsApp <a href="https://wa.me/5515981255038" style="color:inherit; text-decoration:underline;">+55 15 98125-5038</a> · Sorocaba, SP · © 2026 · <a href="politica-privacidade.html" style="color:inherit; text-decoration:underline;">Política de Privacidade</a></footer>
 
 <script>
   function ajustarLogotipos() {

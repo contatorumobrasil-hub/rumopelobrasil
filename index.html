@@ -621,41 +621,47 @@
   </div>
 </section>
 
-<section class="depoimentos" id="depoimentos">
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Depoimentos | Rumo pelo Brasil</title>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body style="margin:0">
+
+<!-- ===== COPIE DAQUI (e a linha da fonte acima, para o <head>) ===== -->
+<section id="depoimentos">
 <style>
-#depoimentos{padding:48px 0;color:var(--texto)}
-#depoimentos .dp-in{position:relative}
-#depoimentos .dp-som{position:absolute;top:12px;right:12px;width:auto;height:auto;border-radius:99px;padding:8px 14px;font-size:.85rem}
-#depoimentos .dp-video{position:relative}
+#depoimentos{background:#fbf7ef;padding:48px 0;font-family:Geologica,sans-serif;color:#2b211c}
+#depoimentos .dp-in{max-width:1040px;margin:auto;padding:0 20px}
+#depoimentos .dp-tag{color:#cf5227;letter-spacing:.2em;font-size:.8rem;margin:0 0 8px}
+#depoimentos h2{color:#205881;font-size:clamp(1.8rem,7vw,2.6rem);margin:0 0 20px}
 #depoimentos .dp-nav{display:flex;gap:12px;margin-bottom:24px}
-#depoimentos button{width:52px;height:52px;border-radius:50%;border:1px solid #d8cfc0;background:#fff;color:var(--azul);font-size:1.3rem;cursor:pointer}
+#depoimentos button{width:52px;height:52px;border-radius:50%;border:1px solid #d8cfc0;background:#fff;color:#205881;font-size:1.3rem;cursor:pointer}
 #depoimentos .dp-grid{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 #depoimentos figure{flex:0 0 min(85%,340px);box-sizing:border-box;scroll-snap-align:start;margin:0;background:#fff;border:1px solid #e6ddce;border-radius:18px;padding:22px;display:flex;flex-direction:column}
 #depoimentos video{width:100%;aspect-ratio:9/16;border-radius:12px;background:#000;margin-bottom:16px}
 #depoimentos blockquote{margin:0 0 24px;line-height:1.7}
 #depoimentos figcaption{display:flex;gap:14px;align-items:center;margin-top:auto}
-#depoimentos .dp-av{width:48px;height:48px;flex:none;border-radius:50%;background:#f6ddd2;color:var(--terracota-escuro);display:grid;place-items:center;font-weight:800}
+#depoimentos .dp-av{width:48px;height:48px;flex:none;border-radius:50%;background:#f6ddd2;color:#a53d18;display:grid;place-items:center;font-weight:800}
 #depoimentos figcaption strong{display:block}
 #depoimentos figcaption span{font-size:.8rem;color:#6b625a}
-#depoimentos figcaption a{color:var(--terracota);text-decoration:none}
+#depoimentos figcaption a{color:#cf5227;text-decoration:none}
 </style>
-<div class="wrap">
-  <div class="roteiros-head reveal">
-    <span class="rotulo">Depoimentos</span>
-    <h2 class="display">Quem viajou, conta</h2>
-  </div>
+<div class="dp-in">
+  <p class="dp-tag">DEPOIMENTOS</p>
+  <h2>Quem viajou, conta</h2>
   <div class="dp-nav">
     <button type="button" data-d="-1" aria-label="Anterior">←</button>
     <button type="button" data-d="1" aria-label="Próximo">→</button>
   </div>
   <div class="dp-grid" id="dp-lista">
     <figure>
-      <div class="dp-video">
-        <video autoplay loop muted playsinline preload="metadata" poster="capa-rosmari-reginato.jpg">
-          <source src="depoimento-rosmari-reginato (1).mp4" type="video/mp4">
-        </video>
-        <button type="button" class="dp-som">Ativar som</button>
-      </div>
+      <video controls playsinline preload="none" poster="capa-rosmari-reginato.jpg">
+        <source src="depoimento-rosmari-reginato.mp4" type="video/mp4">
+      </video>
       <figcaption><div class="dp-av">RR</div><div><strong>Rosmari Reginato</strong><span><a href="https://instagram.com/rosmarireginato" target="_blank" rel="noopener">@rosmarireginato</a> • Angra dos Reis</span></div></figcaption>
     </figure>
   </div>
@@ -724,32 +730,6 @@ Não vejo a hora de realizar novos passeios! Adorei!"}
 
 </body>
 </html>
-  var noAr = location.hostname.indexOf("rumopelobrasil") > -1;
-  var lista = document.getElementById("dp-lista");
-  function el(tag, txt, pai){var e=document.createElement(tag); if(txt)e.textContent=txt; pai.appendChild(e); return e;}
-  itens.forEach(function(d){
-    // No site publicado, cartões ainda não preenchidos ficam escondidos
-    if(noAr && (d.nome+d.texto).indexOf("[") > -1) return;
-    var f=el("figure","",lista);
-    el("blockquote",d.texto,f);
-    var c=el("figcaption","",f);
-    var ini=d.nome.replace(/[\[\]]/g,"").split(" ").map(function(p){return p[0]}).slice(0,2).join("").toUpperCase();
-    el("div",ini,c).className="dp-av";
-    var t=el("div","",c);
-    el("strong",d.nome,t);
-    var s=el("span","",t);
-    var a=el("a","@"+d.insta,s);
-    a.href="https://instagram.com/"+encodeURIComponent(d.insta); a.target="_blank"; a.rel="noopener";
-    s.appendChild(document.createTextNode(" • "+d.destino));
-  });
-  document.querySelectorAll("#depoimentos [data-d]").forEach(function(b){
-    b.onclick=function(){lista.scrollBy({left:b.dataset.d*(lista.firstElementChild.offsetWidth+16),behavior:"smooth"});};
-  });
-  var v=document.querySelector("#depoimentos video"), som=document.querySelector("#depoimentos .dp-som");
-  som.onclick=function(){v.muted=!v.muted; if(!v.muted){v.currentTime=0; v.play();} som.textContent=v.muted?"Ativar som":"Desativar som";};
-})();
-</script>
-</section>
 
 <section class="galeria" id="galeria">
   <div class="wrap">

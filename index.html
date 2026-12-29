@@ -717,6 +717,34 @@ Não vejo a hora de realizar novos passeios! Adorei!"}
   document.querySelectorAll("#depoimentos [data-d]").forEach(function(b){
     b.onclick=function(){lista.scrollBy({left:b.dataset.d*(lista.firstElementChild.offsetWidth+16),behavior:"smooth"});};
   });
+})();
+</script>
+</section>
+<!-- ===== ATÉ AQUI ===== -->
+
+</body>
+</html>
+  var noAr = location.hostname.indexOf("rumopelobrasil") > -1;
+  var lista = document.getElementById("dp-lista");
+  function el(tag, txt, pai){var e=document.createElement(tag); if(txt)e.textContent=txt; pai.appendChild(e); return e;}
+  itens.forEach(function(d){
+    // No site publicado, cartões ainda não preenchidos ficam escondidos
+    if(noAr && (d.nome+d.texto).indexOf("[") > -1) return;
+    var f=el("figure","",lista);
+    el("blockquote",d.texto,f);
+    var c=el("figcaption","",f);
+    var ini=d.nome.replace(/[\[\]]/g,"").split(" ").map(function(p){return p[0]}).slice(0,2).join("").toUpperCase();
+    el("div",ini,c).className="dp-av";
+    var t=el("div","",c);
+    el("strong",d.nome,t);
+    var s=el("span","",t);
+    var a=el("a","@"+d.insta,s);
+    a.href="https://instagram.com/"+encodeURIComponent(d.insta); a.target="_blank"; a.rel="noopener";
+    s.appendChild(document.createTextNode(" • "+d.destino));
+  });
+  document.querySelectorAll("#depoimentos [data-d]").forEach(function(b){
+    b.onclick=function(){lista.scrollBy({left:b.dataset.d*(lista.firstElementChild.offsetWidth+16),behavior:"smooth"});};
+  });
   var v=document.querySelector("#depoimentos video"), som=document.querySelector("#depoimentos .dp-som");
   som.onclick=function(){v.muted=!v.muted; if(!v.muted){v.currentTime=0; v.play();} som.textContent=v.muted?"Ativar som":"Desativar som";};
 })();

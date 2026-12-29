@@ -632,7 +632,9 @@
 #depoimentos .dp-grid{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 #depoimentos figure{flex:0 0 min(85%,340px);box-sizing:border-box;scroll-snap-align:start;margin:0;background:#fff;border:1px solid #e6ddce;border-radius:18px;padding:22px;display:flex;flex-direction:column}
 #depoimentos video{width:100%;aspect-ratio:9/16;border-radius:12px;background:#000;margin-bottom:16px}
-#depoimentos blockquote{margin:0 0 24px;line-height:1.7}
+#depoimentos blockquote{margin:0 0 12px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:12;-webkit-box-orient:vertical;overflow:hidden}
+#depoimentos blockquote.aberto{display:block;overflow:visible}
+#depoimentos .dp-mais{width:auto;height:auto;border:none;background:none;color:var(--terracota);font-weight:700;cursor:pointer;padding:0;margin:0 0 24px;text-align:left}
 #depoimentos figcaption{display:flex;gap:14px;align-items:center;margin-top:auto}
 #depoimentos .dp-av{width:48px;height:48px;flex:none;border-radius:50%;background:#f6ddd2;color:var(--terracota-escuro);display:grid;place-items:center;font-weight:800}
 #depoimentos figcaption strong{display:block}
@@ -694,7 +696,8 @@
   function el(tag, txt, pai){var e=document.createElement(tag); if(txt)e.textContent=txt; pai.appendChild(e); return e;}
   itens.forEach(function(d){
     var f=el("figure","",lista);
-    el("blockquote",d.texto,f);
+    var q=el("blockquote",d.texto,f);
+    if(d.texto.length>420){var m=el("button","Ler mais",f); m.className="dp-mais"; m.type="button"; m.onclick=function(){q.classList.toggle("aberto"); m.textContent=q.classList.contains("aberto")?"Ler menos":"Ler mais";};}
     var c=el("figcaption","",f);
     var ini=d.nome.replace(/[\[\]]/g,"").split(" ").map(function(p){return p[0]}).slice(0,2).join("").toUpperCase();
     el("div",ini,c).className="dp-av";
@@ -706,6 +709,8 @@
   document.querySelectorAll("#depoimentos [data-d]").forEach(function(b){
     b.onclick=function(){lista.scrollBy({left:b.dataset.d*(lista.firstElementChild.offsetWidth+16),behavior:"smooth"});};
   });
+  var auto=setInterval(function(){var max=lista.scrollWidth-lista.clientWidth; if(lista.scrollLeft>=max-10){lista.scrollTo({left:0,behavior:"smooth"});}else{lista.scrollBy({left:lista.firstElementChild.offsetWidth+16,behavior:"smooth"});}},4500);
+  ["mouseenter","touchstart","pointerdown"].forEach(function(ev){lista.addEventListener(ev,function(){clearInterval(auto);},{once:true});});
   var v=document.querySelector("#depoimentos video"), som=document.querySelector("#depoimentos .dp-som");
   som.onclick=function(){v.muted=!v.muted; if(!v.muted){v.currentTime=0; v.play();} som.textContent=v.muted?"Ativar som":"Desativar som";};
 })();
